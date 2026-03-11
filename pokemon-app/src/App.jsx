@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import PokemonGrid from './components/PokemonGrid'
 import PokemonModal from './components/PokemonModal'
+import BattleArena from './components/BattleArena'
 import SearchBar from './components/SearchBar'
 import TypeFilter from './components/TypeFilter'
 import './App.css'
@@ -41,6 +42,10 @@ export default function App() {
   const [selectedPokemon, setSelectedPokemon] = useState(null)
   const [page, setPage] = useState(1)
   const [typeBgEnabled, setTypeBgEnabled] = useState(false)
+  const [battleMode, setBattleMode] = useState(false)
+  const [battleP1, setBattleP1] = useState(null)
+  const [battleP2, setBattleP2] = useState(null)
+  const [showBattleArena, setShowBattleArena] = useState(false)
   const PAGE_SIZE = 40
 
   useEffect(() => {
@@ -83,6 +88,28 @@ export default function App() {
   const paginated = displayedPokemon.slice(0, page * PAGE_SIZE)
   const hasMore = paginated.length < displayedPokemon.length
 
+  function handleCardClick(pokemon) {
+    if (battleMode) {
+      if (battleP1?.id === pokemon.id) {
+        setBattleP1(null)
+      } else if (battleP2?.id === pokemon.id) {
+        setBattleP2(null)
+      } else if (!battleP1) {
+        setBattleP1(pokemon)
+      } else if (!battleP2) {
+        setBattleP2(pokemon)
+      }
+    } else {
+      setSelectedPokemon(pokemon)
+    }
+  }
+
+  function toggleBattleMode() {
+    setBattleMode(m => !m)
+    setBattleP1(null)
+    setBattleP2(null)
+  }
+
   const primaryType = selectedPokemon?.types[0]?.type?.name
   const appBg = typeBgEnabled && primaryType ? TYPE_BG_COLORS[primaryType] : '#f0f0f0'
 
@@ -98,6 +125,13 @@ export default function App() {
             <h1>Pokedex</h1>
           </div>
           <SearchBar value={search} onChange={setSearch} />
+          <button
+            className={`battle-mode-btn${battleMode ? ' active' : ''}`}
+            onClick={toggleBattleMode}
+            title="Toggle battle mode"
+          >
+            Battle
+          </button>
           <label className="type-bg-toggle" title="Color background by Pokémon type">
             <input
               type="checkbox"
@@ -111,6 +145,33 @@ export default function App() {
           </label>
         </div>
       </header>
+
+      {battleMode && (
+        <div className="battle-banner">
+          <div className="battle-banner-inner">
+            <div className="battle-pick-slot">
+              {battleP1 ? (
+                <span className="battle-pick p1-pick">{battleP1.name}</span>
+              ) : (
+                <span className="battle-pick-empty">Select P1</span>
+              )}
+            </div>
+            <span className="battle-banner-vs">⚔</span>
+            <div className="battle-pick-slot">
+              {battleP2 ? (
+                <span className="battle-pick p2-pick">{battleP2.name}</span>
+              ) : (
+                <span className="battle-pick-empty">Select P2</span>
+              )}
+            </div>
+            {battleP1 && battleP2 && (
+              <button className="fight-btn" onClick={() => setShowBattleArena(true)}>
+                Fight!
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       <TypeFilter
         types={POKEMON_TYPES}
@@ -129,7 +190,12 @@ export default function App() {
         ) : (
           <>
             <p className="count">{displayedPokemon.length} Pokemon</p>
-            <PokemonGrid pokemon={paginated} onSelect={setSelectedPokemon} />
+            <PokemonGrid
+              pokemon={paginated}
+              onSelect={handleCardClick}
+              battleP1={battleP1}
+              battleP2={battleP2}
+            />
             {hasMore && (
               <button className="load-more" onClick={() => setPage((p) => p + 1)}>
                 Load more
@@ -141,6 +207,14 @@ export default function App() {
 
       {selectedPokemon && (
         <PokemonModal pokemon={selectedPokemon} onClose={() => setSelectedPokemon(null)} />
+      )}
+
+      {showBattleArena && battleP1 && battleP2 && (
+        <BattleArena
+          p1={battleP1}
+          p2={battleP2}
+          onClose={() => setShowBattleArena(false)}
+        />
       )}
     </div>
   )

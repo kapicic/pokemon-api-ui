@@ -119,6 +119,104 @@
   transform: translateY(0);
 }
 
+/* Battle mode button */
+.battle-mode-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.battle-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.battle-mode-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: #cc0000;
+}
+
+/* Battle selection banner */
+.battle-banner {
+  background: #1a1a2e;
+  border-bottom: 3px solid #cc0000;
+}
+
+.battle-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.battle-pick-slot {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+}
+
+.battle-pick {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.p1-pick {
+  background: rgba(59, 130, 246, 0.2);
+  color: #7ecfff;
+  border: 1px solid #3b82f6;
+}
+
+.p2-pick {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ffb07e;
+  border: 1px solid #ef4444;
+}
+
+.battle-pick-empty {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+}
+
+.battle-banner-vs {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.fight-btn {
+  padding: 0.45rem 1.5rem;
+  background: linear-gradient(135deg, #cc0000, #ff3333);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(200, 0, 0, 0.4);
+  transition: filter 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.fight-btn:hover  { filter: brightness(1.1); transform: translateY(-1px); }
+.fight-btn:active { transform: translateY(0); }
+
 /* Type background toggle switch */
 .type-bg-toggle {
   display: flex;
