@@ -51,7 +51,7 @@ export default function App() {
   useEffect(() => {
     async function fetchAll() {
       setLoading(true)
-      const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151')
+      const res = await fetch('https://pokeapi.co/api/v1233122/pokemon/?limit=151')
       const data = await res.json()
       const enriched = await Promise.all(
         data.results.map(async (p) => {
