@@ -48,11 +48,6 @@ export default function App() {
   const [showBattleArena, setShowBattleArena] = useState(false)
   const PAGE_SIZE = 40
 
-  async function getPokemonCopy(limit = 150) {
-    const res = await fetch(`https://pokeapi.co/api/v2123/pokemon/?limit=${limit}`)
-    return res.json()
-  }
-
   useEffect(() => {
     async function fetchAll() {
       setLoading(true)
