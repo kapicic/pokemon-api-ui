@@ -1,0 +1,97 @@
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 0.75rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 55%;
+  opacity: 0.15;
+  border-radius: 12px 12px 50% 50%;
+}
+
+.card.type-normal::before    { background: #a8a878; }
+.card.type-fire::before      { background: #f08030; }
+.card.type-water::before     { background: #6890f0; }
+.card.type-grass::before     { background: #78c850; }
+.card.type-electric::before  { background: #f8d030; }
+.card.type-ice::before       { background: #98d8d8; }
+.card.type-fighting::before  { background: #c03028; }
+.card.type-poison::before    { background: #a040a0; }
+.card.type-ground::before    { background: #e0c068; }
+.card.type-flying::before    { background: #a890f0; }
+.card.type-psychic::before   { background: #f85888; }
+.card.type-bug::before       { background: #a8b820; }
+.card.type-rock::before      { background: #b8a038; }
+.card.type-ghost::before     { background: #705898; }
+.card.type-dragon::before    { background: #7038f8; }
+.card.type-dark::before      { background: #705848; }
+.card.type-steel::before     { background: #b8b8d0; }
+.card.type-fairy::before     { background: #f0b6bc; }
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.card:active {
+  transform: translateY(-1px);
+}
+
+.card-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #aaa;
+  text-align: right;
+  position: relative;
+  z-index: 1;
+}
+
+.card-img-wrap {
+  position: relative;
+  z-index: 1;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  transition: transform 0.2s;
+}
+
+.card:hover .card-img {
+  transform: scale(1.08);
+}
+
+.card-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #333;
+  margin: 0.5rem 0 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-types {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
