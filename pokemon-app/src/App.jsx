@@ -11,6 +11,27 @@ const POKEMON_TYPES = [
   'dragon', 'dark', 'steel', 'fairy'
 ]
 
+const TYPE_BG_COLORS = {
+  normal:   '#e8e8d8',
+  fire:     '#fde0c8',
+  water:    '#ccdcfc',
+  grass:    '#d0edbc',
+  electric: '#fdf4c0',
+  ice:      '#d8f4f4',
+  fighting: '#f0c8c8',
+  poison:   '#e0c0e0',
+  ground:   '#f4e8c0',
+  flying:   '#e4dcfc',
+  psychic:  '#fdd0dc',
+  bug:      '#e4eea0',
+  rock:     '#ece0b8',
+  ghost:    '#d4c8e8',
+  dragon:   '#d0c0fc',
+  dark:     '#d0c4b8',
+  steel:    '#e8e8f4',
+  fairy:    '#fce8ec',
+}
+
 export default function App() {
   const [allPokemon, setAllPokemon] = useState([])
   const [displayedPokemon, setDisplayedPokemon] = useState([])
@@ -19,6 +40,7 @@ export default function App() {
   const [activeType, setActiveType] = useState('')
   const [selectedPokemon, setSelectedPokemon] = useState(null)
   const [page, setPage] = useState(1)
+  const [typeBgEnabled, setTypeBgEnabled] = useState(false)
   const PAGE_SIZE = 40
 
   useEffect(() => {
@@ -61,8 +83,11 @@ export default function App() {
   const paginated = displayedPokemon.slice(0, page * PAGE_SIZE)
   const hasMore = paginated.length < displayedPokemon.length
 
+  const primaryType = selectedPokemon?.types[0]?.type?.name
+  const appBg = typeBgEnabled && primaryType ? TYPE_BG_COLORS[primaryType] : '#f0f0f0'
+
   return (
-    <div className="app">
+    <div className="app" style={{ background: appBg }}>
       <header className="header">
         <div className="header-inner">
           <div className="logo">
@@ -73,6 +98,17 @@ export default function App() {
             <h1>Pokedex</h1>
           </div>
           <SearchBar value={search} onChange={setSearch} />
+          <label className="type-bg-toggle" title="Color background by Pokémon type">
+            <input
+              type="checkbox"
+              checked={typeBgEnabled}
+              onChange={(e) => setTypeBgEnabled(e.target.checked)}
+            />
+            <span className="toggle-track">
+              <span className="toggle-thumb" />
+            </span>
+            <span className="toggle-label">Type BG</span>
+          </label>
         </div>
       </header>
 

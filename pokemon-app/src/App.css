@@ -8,6 +8,7 @@
   min-height: 100vh;
   background: #f0f0f0;
   font-family: 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.5s ease;
 }
 
 /* Header */
@@ -116,4 +117,56 @@
 
 .load-more:active {
   transform: translateY(0);
+}
+
+/* Type background toggle switch */
+.type-bg-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.type-bg-toggle input {
+  display: none;
+}
+
+.toggle-track {
+  width: 40px;
+  height: 22px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.type-bg-toggle input:checked ~ .toggle-track {
+  background: rgba(255,255,255,0.7);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.type-bg-toggle input:checked ~ .toggle-track .toggle-thumb {
+  transform: translateX(18px);
+  background: #cc0000;
+}
+
+.toggle-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.3px;
 }
