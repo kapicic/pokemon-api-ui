@@ -1,4 +1,17 @@
-# React + Vite
+# Pokemon Pokedex App
+
+A React + Vite application for browsing and battling Pokemon using the PokeAPI.
+
+## API Configuration
+
+The app uses configurable API endpoints defined in `src/config.js`. Available endpoints:
+
+- **Default**: `https://pokeapi.co/api/v2/pokemon/?limit=150` (standard PokeAPI)
+- **Ludilo Demo**: `https://pokeapi.co/api/v2/pokemon/ludilo/demo123/?limit=150` (custom test endpoint)
+
+To switch endpoints, modify the `ACTIVE_POKEMON_API` constant in `src/config.js`.
+
+## Development
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

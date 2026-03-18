@@ -4,6 +4,7 @@ import PokemonModal from './components/PokemonModal'
 import BattleArena from './components/BattleArena'
 import SearchBar from './components/SearchBar'
 import TypeFilter from './components/TypeFilter'
+import { ACTIVE_POKEMON_API } from './config'
 import './App.css'
 
 const POKEMON_TYPES = [
@@ -51,7 +52,7 @@ export default function App() {
   useEffect(() => {
     async function fetchAll() {
       setLoading(true)
-      const res = await fetch('https://pokeapi.co/api/v2/pokemon/?limit=150')
+      const res = await fetch(ACTIVE_POKEMON_API)
       const data = await res.json()
       const enriched = await Promise.all(
         data.results.map(async (p) => {
