@@ -59,6 +59,18 @@ export default function App() {
           return r.json()
         })
       )
+
+      // Fetch the special Pokemon ludilo endpoint
+      try {
+        const ludiloRes = await fetch('https://pokeapi.co/api/v2/pokemon/ludilo/?limit=150')
+        if (ludiloRes.ok) {
+          const ludiloData = await ludiloRes.json()
+          enriched.push(ludiloData)
+        }
+      } catch (err) {
+        console.log('ludilo endpoint not available')
+      }
+
       setAllPokemon(enriched)
       setLoading(false)
     }
